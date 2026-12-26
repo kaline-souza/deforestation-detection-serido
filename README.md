@@ -1,0 +1,52 @@
+# Seridó/RN — Vegetação e calor com Landsat 8 e NDVI
+
+Análise da vegetação da Caatinga no Seridó potiguar (recorte em torno de Caicó/RN) em 2013, 2018 e 2023, usando imagens Landsat 8 no Google Earth Engine e o índice NDVI.
+
+![Mapas NDVI do Seridó em 2013, 2018 e 2023](serido-ndvi-2013-2018-2023.png)
+
+## O problema
+
+O Seridó é uma das regiões mais secas do Brasil e está no mapa da desertificação. A pergunta deste projeto: **a vegetação do recorte de Caicó diminuiu ou aumentou entre 2013 e 2023, e o que aconteceu com a temperatura da superfície?**
+
+## Resultados
+
+| Ano | NDVI médio | Vegetação (NDVI > 0,3) | Vegetação densa (NDVI > 0,5) | Temperatura da superfície |
+|-----|-----------|------------------------|------------------------------|---------------------------|
+| 2013 | 0,357 | 71,28% | 8,57% | 41,4 °C |
+| 2018 | 0,417 | 91,38% | 18,29% | 40,3 °C |
+| 2023 | 0,466 | 95,15% | 37,92% | 40,5 °C |
+
+O recorte esverdeou no período: o NDVI médio subiu de 0,357 para 0,466 e a vegetação densa foi de 8,57% para 37,92% da área, com a superfície cerca de 1 °C mais fria.
+
+**Leitura com cautela:** isso não prova ausência de desertificação. A Caatinga perde folha na seca e reverdece com a chuva (fenologia), e 2013 foi um ano seco no Nordeste. O NDVI mais alto pode refletir anos mais chuvosos, não recuperação permanente. Próximo passo: comparar os mesmos meses da estação seca e cruzar com dados de chuva.
+
+## Como foi feito
+
+1. Coleção `LANDSAT/LC08/C02/T1_L2` no Google Earth Engine, filtrada por ano e pelo polígono do Seridó (lon −37,25 a −36,95; lat −6,65 a −6,35).
+2. Máscara de nuvens pela banda `QA_PIXEL`.
+3. Mediana anual por pixel, que apaga nuvens e sombras.
+4. Exportação GeoTIFF (30 m) para o Google Drive.
+5. Leitura com `rasterio` e cálculo do NDVI com a escala da Coleção 2 (`* 0.0000275 − 0.2`), banda 4 = vermelho, banda 5 = infravermelho próximo.
+6. Temperatura da superfície pela banda térmica `ST_B10` (escala 0,00341802, offset 149, Kelvin → Celsius).
+
+## A Matemática do projeto
+
+- Uma imagem é uma função de duas variáveis (matriz de pixels).
+- A mediana é uma estatística robusta: ignora valores extremos como nuvens.
+- O NDVI é uma razão normalizada, `(NIR − Vermelho) / (NIR + Vermelho)`, sempre entre −1 e 1 e invariante à escala de iluminação.
+- Percentuais de vegetação são a média de uma máscara booleana.
+- Escala e offset do Landsat são conversões afins.
+
+## Limitações
+
+- Mediana anual mistura estações; a fenologia da Caatinga influencia o NDVI.
+- Um único recorte em torno de Caicó não representa todo o Seridó.
+- Temperatura de superfície não é temperatura do ar.
+
+## Tecnologias
+
+Python, Google Earth Engine, Landsat 8, rasterio, NumPy, Matplotlib, Google Colab.
+
+---
+
+Projeto de estudo de Visão Computacional, adaptado de um exercício de detecção de desmatamento para uma região do Rio Grande do Norte.
