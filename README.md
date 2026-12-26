@@ -49,4 +49,7 @@ Python, Google Earth Engine, Landsat 8, rasterio, NumPy, Matplotlib, Google Cola
 
 ---
 
-Projeto de estudo de Visão Computacional, adaptado de um exercício de detecção de desmatamento para uma região do Rio Grande do Norte.
+Projeto da especialização em Visão Computacional
+(Sigmoidal, módulo 2), com região e análise próprias.
+Autora: Kaline Souza dos Santos.
+
