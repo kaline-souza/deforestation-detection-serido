@@ -16,6 +16,7 @@ import glob
 
 import ee
 import matplotlib.pyplot as plt
+import numpy as np
 import rasterio
 from google.colab import drive
 
@@ -45,7 +46,7 @@ geometry_serido = ee.Geometry.Polygon(
 def imagem_anual(ano):
     """Mediana anual Landsat 8 sem nuvens, recortada na regiao."""
     return (ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
-            .filterDate(f"{ano}-01-01", f"{ano}-12-31")
+            .filterDate(f"{ano}-01-01", f"{ano + 1}-01-01")  # fim exclusivo
             .filterBounds(geometry_serido)
             .map(cloud_mask_l8)
             .median()
@@ -89,9 +90,14 @@ def get_ndvi(caminho):
     NDVI = (NIR - Vermelho) / (NIR + Vermelho), entre -1 e 1.
     """
     with rasterio.open(caminho) as ds:
-        vermelho = ds.read(4).astype(float) * 0.0000275 - 0.2
-        nir = ds.read(5).astype(float) * 0.0000275 - 0.2
-    return (nir - vermelho) / (nir + vermelho)
+        vermelho_bruto = ds.read(4).astype(float)
+        nir_bruto = ds.read(5).astype(float)
+    vermelho = vermelho_bruto * 0.0000275 - 0.2
+    nir = nir_bruto * 0.0000275 - 0.2
+    valido = (vermelho_bruto > 0) & (nir_bruto > 0) & ((nir + vermelho) != 0)
+    ndvi = np.full(nir.shape, np.nan)
+    ndvi[valido] = (nir[valido] - vermelho[valido]) / (nir[valido] + vermelho[valido])
+    return ndvi
 
 
 def temperatura_media(caminho):
@@ -99,17 +105,18 @@ def temperatura_media(caminho):
     with rasterio.open(caminho) as ds:
         termica = ds.read(9).astype(float)
     kelvin = termica * 0.00341802 + 149.0
-    return (kelvin - 273.15).mean()
+    celsius = np.where(termica > 0, kelvin - 273.15, np.nan)
+    return np.nanmean(celsius)
 
 
 for ano in [2013, 2018, 2023]:
     caminho = glob.glob(
         f"/content/drive/MyDrive/**/serido{ano}.tif", recursive=True)[0]
     ndvi = get_ndvi(caminho)
-    vegetacao = (ndvi > 0.3).mean() * 100
-    densa = (ndvi > 0.5).mean() * 100
+    vegetacao = np.nanmean(np.where(np.isnan(ndvi), np.nan, ndvi > 0.3)) * 100
+    densa = np.nanmean(np.where(np.isnan(ndvi), np.nan, ndvi > 0.5)) * 100
     temp = temperatura_media(caminho)
-    print(f"Serido {ano}: NDVI medio={ndvi.mean():.3f} | "
+    print(f"Serido {ano}: NDVI medio={np.nanmean(ndvi):.3f} | "
           f"vegetacao (>0.3)={vegetacao:.2f}% | "
           f"densa (>0.5)={densa:.2f}% | "
           f"temp. superficie={temp:.1f} C")

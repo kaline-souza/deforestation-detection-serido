@@ -12,11 +12,11 @@ O Seridó é uma das regiões mais secas do Brasil e está no mapa da desertific
 
 | Ano | NDVI médio | Vegetação (NDVI > 0,3) | Vegetação densa (NDVI > 0,5) | Temperatura da superfície |
 |-----|-----------|------------------------|------------------------------|---------------------------|
-| 2013 | 0,357 | 71,28% | 8,57% | 41,4 °C |
-| 2018 | 0,417 | 91,38% | 18,29% | 40,3 °C |
-| 2023 | 0,466 | 95,15% | 37,92% | 40,5 °C |
+| 2013 | 0,350 | 68,14% | 7,87% | 42,4 °C |
+| 2018 | 0,407 | 90,11% | 15,66% | 40,6 °C |
+| 2023 | 0,455 | 94,19% | 33,88% | 41,2 °C |
 
-O recorte esverdeou no período: o NDVI médio subiu de 0,357 para 0,466 e a vegetação densa foi de 8,57% para 37,92% da área, com a superfície cerca de 1 °C mais fria.
+O recorte esverdeou no período: o NDVI médio subiu de 0,350 para 0,455 e a vegetação densa foi de 7,87% para 33,88% da área, com a superfície cerca de 1 °C mais fria em 2023 do que em 2013.
 
 **Leitura com cautela:** isso não prova ausência de desertificação. A Caatinga perde folha na seca e reverdece com a chuva (fenologia), e 2013 foi um ano seco no Nordeste. O NDVI mais alto pode refletir anos mais chuvosos, não recuperação permanente. Próximo passo: comparar os mesmos meses da estação seca e cruzar com dados de chuva.
 
@@ -52,4 +52,3 @@ Python, Google Earth Engine, Landsat 8, rasterio, NumPy, Matplotlib, Google Cola
 Projeto da especialização em Visão Computacional
 (Sigmoidal, módulo 2), com região e análise próprias.
 Autora: Kaline Souza dos Santos.
-
