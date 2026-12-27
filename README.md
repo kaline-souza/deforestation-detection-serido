@@ -52,3 +52,8 @@ Python, Google Earth Engine, Landsat 8, rasterio, NumPy, Matplotlib, Google Cola
 Projeto da especialização em Visão Computacional
 (Sigmoidal, módulo 2), com região e análise próprias.
 Autora: Kaline Souza dos Santos.
+
+## Artigo / Article
+
+- 🇧🇷 [Seridó visto do espaço: visão computacional com imagens de satélite](https://medium.com/@kaline-souza/serid%C3%B3-visto-do-espa%C3%A7o-vis%C3%A3o-computacional-com-imagens-de-sat%C3%A9lite-65042c44fe0f)
+- 🌍 [Seridó from Space: Computer Vision with Satellite Images](https://medium.com/@kaline-souza/serid%C3%B3-from-space-computer-vision-with-satellite-images-3d45bd915e8b)
